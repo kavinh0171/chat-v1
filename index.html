@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Calculator Chat</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">SecretCalc</div>
+      <div class="actions">
+        <button id="authBtn" class="btn primary">Sign In / Register</button>
+        <button id="logoutBtn" class="btn" style="display:none;">Logout</button>
+      </div>
+    </header>
+
+    <!-- Calculator Screen (always visible on load) -->
+    <main class="calculator-screen" id="calculatorScreen">
+      <div class="calc">
+        <input id="calcDisplay" class="calc-display" type="text" placeholder="0" inputmode="numeric" readonly />
+        <div class="calc-grid">
+          <button data-key="C" class="key muted">C</button>
+          <button data-key="DEL" class="key muted">DEL</button>
+          <button data-key="/" class="key muted">÷</button>
+          <button data-key="*" class="key muted">×</button>
+
+          <button data-key="7" class="key">7</button>
+          <button data-key="8" class="key">8</button>
+          <button data-key="9" class="key">9</button>
+          <button data-key="-" class="key muted">−</button>
+
+          <button data-key="4" class="key">4</button>
+          <button data-key="5" class="key">5</button>
+          <button data-key="6" class="key">6</button>
+          <button data-key="+" class="key muted">+</button>
+
+          <button data-key="1" class="key">1</button>
+          <button data-key="2" class="key">2</button>
+          <button data-key="3" class="key">3</button>
+          <button data-key="=" class="key accent">=</button>
+
+          <button data-key="0" class="key zero">0</button>
+          <button data-key="." class="key">.</button>
+        </div>
+        <p id="calcHint" class="calc-hint">Enter your numeric passcode and press =</p>
+      </div>
+    </main>
+
+    <!-- Chat UI (hidden until unlocked) -->
+    <section id="chatUI" class="chat-ui hidden">
+      <aside class="sidebar">
+        <div class="me-card">
+          <div class="me-name" id="meName">—</div>
+          <div class="me-email" id="meEmail">—</div>
+        </div>
+        <div class="search">
+          <input id="userSearch" type="text" placeholder="Search users..." />
+        </div>
+        <ul id="userList" class="user-list"></ul>
+      </aside>
+      <div class="chat-panel">
+        <div class="chat-header">
+          <button id="backBtn" class="btn ghost back" aria-label="Back" title="Back" style="display:none;">← Back</button>
+          <div class="peer">
+            <div id="peerName">Select a user</div>
+            <div id="peerStatus" class="status">—</div>
+          </div>
+          <div id="typingIndicator" class="typing hidden" aria-live="polite" aria-atomic="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+        <form id="messageForm" class="message-form">
+          <input id="messageInput" type="text" placeholder="Type a message or paste a TikTok URL..." autocomplete="off" />
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Auth Modal -->
+  <dialog id="authModal" class="modal">
+    <form method="dialog" class="modal-content" id="authForm">
+      <h2>Welcome</h2>
+      <div class="tabs">
+        <button type="button" data-tab="login" class="tab active">Login</button>
+        <button type="button" data-tab="register" class="tab">Register</button>
+      </div>
+      <div class="tab-content" id="loginTab">
+        <label>Email
+          <input type="email" id="loginEmail" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" required />
+        </label>
+        <button type="button" id="loginBtn" class="btn primary full">Login</button>
+      </div>
+      <div class="tab-content hidden" id="registerTab">
+        <label>Username
+          <input type="text" id="regUsername" minlength="3" maxlength="20" required />
+        </label>
+        <label>Email
+          <input type="email" id="regEmail" required />
+        </label>
+        <label>Password
+          <input type="password" id="regPassword" minlength="6" required />
+        </label>
+        <label>Numeric Passcode (lock)
+          <input type="text" id="regPasscode" pattern="\\d+" inputmode="numeric" placeholder="digits only" required />
+        </label>
+        <button type="button" id="registerBtn" class="btn primary full">Create Account</button>
+      </div>
+      <button id="closeAuth" class="btn ghost" value="close">Close</button>
+      <p id="authError" class="error"></p>
+    </form>
+  </dialog>
+
+  <!-- TikTok embed script will be injected dynamically when needed -->
+
+  <!-- Firebase SDKs (compat for simplicity) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
